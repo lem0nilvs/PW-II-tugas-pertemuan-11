@@ -12,7 +12,80 @@
         <i class="bi bi-plus-circle"></i> Tambah Buku
     </a>
 </div>
- 
+
+<form action="{{ route('buku.search') }}" method="GET" class="mb-4">
+
+    <div class="row">
+
+        <div class="col-md-3">
+            <input type="text"
+                   name="keyword"
+                   class="form-control"
+                   placeholder="Cari buku...">
+        </div>
+
+        <div class="col-md-2">
+            <select name="kategori_id"
+                    class="form-select">
+
+                <option value="">
+                    Semua Kategori
+                </option>
+
+                @foreach($kategori as $item)
+                    <option value="{{ $item->id }}">
+                        {{ $item->nama_kategori }}
+                    </option>
+                @endforeach
+
+            </select>
+        </div>
+
+        <div class="col-md-2">
+            <select name="tahun"
+                    class="form-select">
+
+                <option value="">
+                    Semua Tahun
+                </option>
+
+                @foreach($tahunList as $tahun)
+                    <option value="{{ $tahun->tahun_terbit }}">
+                        {{ $tahun->tahun_terbit }}
+                    </option>
+                @endforeach
+
+            </select>
+        </div>
+
+        <div class="col-md-2">
+            <select name="ketersediaan"
+                    class="form-select">
+
+                <option value="">
+                    Semua</option>
+
+                <option value="tersedia">
+                    Tersedia
+                </option>
+
+                <option value="habis">
+                    Habis
+                </option>
+
+            </select>
+        </div>
+
+        <div class="col-md-2">
+            <button class="btn btn-primary">
+                Cari
+            </button>
+        </div>
+
+    </div>
+
+</form>
+
 {{-- Statistik Cards --}}
 <div class="row mb-4">
     <div class="col-md-4">
@@ -169,8 +242,8 @@
     <div class="alert alert-info">
         <i class="bi bi-info-circle"></i>
         Tidak ada data buku
-        @isset($kategori)
-            dengan kategori <strong>{{ $kategori }}</strong>
+        @isset($kategoriAktif)
+            dari kategori <strong>{{ $kategoriAktif }}</strong>
         @endisset
     </div>
 @endforelse
@@ -179,8 +252,8 @@
     <div class="text-center mt-4">
         <p class="text-muted">
             Menampilkan {{ $bukus->count() }} buku
-            @isset($kategori)
-                dari kategori <strong>{{ $kategori }}</strong>
+            @isset($kategoriAktif)
+                dari kategori <strong>{{ $kategoriAktif }}</strong>
             @endisset
         </p>
     </div>

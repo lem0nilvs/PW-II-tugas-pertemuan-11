@@ -27,7 +27,7 @@
             <div class="col text-center text-muted small">
                 <p class="mb-0">
                     &copy; {{ date('Y') }} Sistem Perpustakaan. <!-- date manggil fungsion php -->
-                    Built with <i class="bi bi-heart-fill text-danger"></i> using Laravel 12.
+                    Built with <i class="bi bi-heart-fill text-danger"></i> using Laravel 13.
                 </p>
             </div>
         </div>
